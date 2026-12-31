@@ -1,4 +1,6 @@
 const EMAIL = "pamellarbbarbosa.tech@gmail.com";
+// Chave do Web3Forms
+const ACCESS_KEY = "9245a509-f72d-4feb-b4be-44c41206d35f";
 
 /* Menu hambúrguer */
 const button = document.getElementById("mb");
@@ -62,11 +64,12 @@ form.onsubmit = async (e) => {
   submit.disabled = true;
   statusText.textContent = "Enviando...";
   try {
-    const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+    const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
-        _subject: `Orçamento: ${form.s.value}`,
+        access_key: ACCESS_KEY,
+        subject: `Orçamento: ${form.s.value}`,
         name: form.n.value,
         email: form.e.value,
         servico: form.s.value,
