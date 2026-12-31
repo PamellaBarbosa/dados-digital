@@ -69,6 +69,7 @@ form.onsubmit = async (e) => {
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify({
         access_key: ACCESS_KEY,
+        botcheck: form.botcheck.checked,
         subject: `Orçamento: ${form.s.value}`,
         name: form.n.value,
         email: form.e.value,
