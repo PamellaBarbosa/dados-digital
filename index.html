@@ -34,7 +34,7 @@
             <a class="btn" href="#faco">Ver serviços</a
             ><a
               class="btn alt"
-              href="mailto:pamellarbbarbosa.tech@gmail.com?subject=Or%C3%A7amento%3A%20quero%20conversar"
+              href="#contato" data-service=""
               >Falar comigo</a
             >
           </p>
@@ -129,10 +129,10 @@
             </div>
             <ul>
               <li>Página de apresentação do negócio</li>
-              <li>Organização do perfil</li>
+              <li>Arrumação do perfil</li>
               <li>Botão de WhatsApp</li>
             </ul>
-            <a class="btn" href="#contato" data-plan="Essencial">Solicitar orçamento ↗</a>
+            <a class="btn" href="#contato" data-service="Plano Essencial">Solicitar orçamento ↗</a>
           </article>
           <article class="plan top1">
             <div class="top"><em>PLANO</em><span class="pill">Para vender</span></div>
@@ -143,10 +143,10 @@
             </div>
             <ul>
               <li>Loja na Nuvemshop</li>
-              <li>Organização do perfil</li>
+              <li>Arrumação do perfil</li>
               <li>Pacote de artes</li>
             </ul>
-            <a class="btn" href="#contato" data-plan="Loja">Solicitar orçamento ↗</a>
+            <a class="btn" href="#contato" data-service="Plano Loja">Solicitar orçamento ↗</a>
           </article>
           <article class="plan">
             <div class="top"><em>PLANO</em><span class="pill">Para decidir</span></div>
@@ -160,7 +160,7 @@
               <li>Dashboard em Power BI</li>
               <li>Orientação de uso</li>
             </ul>
-            <a class="btn" href="#contato" data-plan="Dados">Solicitar orçamento ↗</a>
+            <a class="btn" href="#contato" data-service="Plano Dados">Solicitar orçamento ↗</a>
           </article>
         </div>
         <p class="note">Valores, prazos e condições são definidos na proposta.</p>
@@ -176,19 +176,11 @@
           <label>Seu nome<input name="n" required /></label
           ><label>Seu e-mail<input name="e" type="email" required /></label
           ><label
-            >O que você precisa?<select name="s">
-              <option>Dados</option>
-              <option>Sites e páginas</option>
-              <option>Lojas virtuais</option>
-              <option>Presença nas redes</option>
-              <option>Essencial</option>
-              <option>Loja</option>
-              <option>Dados (plano)</option>
-            </select></label
+            >O que você precisa?<select name="s"><option>Quero conversar</option><option>Planilha organizada</option><option>Dashboard em Power BI</option><option>Automação de relatórios</option><option>Página de links</option><option>Página de apresentação</option><option>Site simples</option><option>Loja inicial</option><option>Loja com catálogo</option><option>Manutenção</option><option>Arrumação do perfil</option><option>Pacote de artes</option><option>Gestão mensal</option><option>Plano Essencial</option><option>Plano Loja</option><option>Plano Dados</option></select></label
           ><label>Conte um pouco mais<textarea name="m" rows="4" required></textarea></label
           ><button class="btn">Enviar pedido</button>
-          <p class="note">O pedido abre no seu aplicativo de e-mail para você enviar.</p>
-        </form>
+          <p class="note">Seus dados são usados apenas para responder ao pedido e são enviados pelo serviço FormSubmit.</p>
+        <p class="note" id="status" role="status"></p></form>
       </section>
       <section id="dados" class="w sec page" hidden>
         <a class="back" href="#faco">← Voltar</a>
@@ -201,7 +193,7 @@
             <p>Seu controle do dia a dia, claro e sem bagunça.</p>
             <small><b>Ideal para</b> quem anota vendas, estoque ou atendimentos em vários lugares.</small
             ><a
-              href="mailto:pamellarbbarbosa.tech@gmail.com?subject=Or%C3%A7amento%3A%20Planilha%20organizada"
+              href="#contato" data-service="Planilha organizada"
               aria-label="Pedir orçamento: Planilha organizada"
               >Pedir orçamento</a
             >
@@ -211,7 +203,7 @@
             <p>Os números do seu negócio em um só painel.</p>
             <small><b>Ideal para</b> quem tem os dados, mas não consegue enxergar os resultados.</small
             ><a
-              href="mailto:pamellarbbarbosa.tech@gmail.com?subject=Or%C3%A7amento%3A%20Dashboard%20em%20Power%20BI"
+              href="#contato" data-service="Dashboard em Power BI"
               aria-label="Pedir orçamento: Dashboard em Power BI"
               >Pedir orçamento</a
             >
@@ -221,7 +213,7 @@
             <p>Menos tempo atualizando, mais tempo decidindo.</p>
             <small><b>Ideal para</b> quem repete o mesmo relatório toda semana.</small
             ><a
-              href="mailto:pamellarbbarbosa.tech@gmail.com?subject=Or%C3%A7amento%3A%20Automa%C3%A7%C3%A3o%20de%20relat%C3%B3rios"
+              href="#contato" data-service="Automação de relatórios"
               aria-label="Pedir orçamento: Automação de relatórios"
               >Pedir orçamento</a
             >
@@ -239,7 +231,7 @@
             <p>Todos os seus contatos em um só lugar.</p>
             <small><b>Ideal para</b> quem divulga vários contatos e canais.</small
             ><a
-              href="mailto:pamellarbbarbosa.tech@gmail.com?subject=Or%C3%A7amento%3A%20P%C3%A1gina%20de%20links"
+              href="#contato" data-service="Página de links"
               aria-label="Pedir orçamento: Página de links"
               >Pedir orçamento</a
             >
@@ -249,7 +241,7 @@
             <p>Seu negócio apresentado de forma simples e direta.</p>
             <small><b>Ideal para</b> negócios que precisam ser encontrados e chamados.</small
             ><a
-              href="mailto:pamellarbbarbosa.tech@gmail.com?subject=Or%C3%A7amento%3A%20P%C3%A1gina%20de%20apresenta%C3%A7%C3%A3o"
+              href="#contato" data-service="Página de apresentação"
               aria-label="Pedir orçamento: Página de apresentação"
               >Pedir orçamento</a
             >
@@ -259,7 +251,7 @@
             <p>Espaço para explicar tudo o que você faz.</p>
             <small><b>Ideal para</b> quem tem mais serviços e informações para explicar.</small
             ><a
-              href="mailto:pamellarbbarbosa.tech@gmail.com?subject=Or%C3%A7amento%3A%20Site%20simples"
+              href="#contato" data-service="Site simples"
               aria-label="Pedir orçamento: Site simples"
               >Pedir orçamento</a
             >
@@ -277,7 +269,7 @@
             <p>Sua loja pronta para começar a vender.</p>
             <small><b>Ideal para</b> quem vende por mensagem e quer começar a vender online.</small
             ><a
-              href="mailto:pamellarbbarbosa.tech@gmail.com?subject=Or%C3%A7amento%3A%20Loja%20inicial"
+              href="#contato" data-service="Loja inicial"
               aria-label="Pedir orçamento: Loja inicial"
               >Pedir orçamento</a
             >
@@ -287,7 +279,7 @@
             <p>Seus produtos organizados e fáceis de encontrar.</p>
             <small><b>Ideal para</b> quem tem muitos produtos para organizar.</small
             ><a
-              href="mailto:pamellarbbarbosa.tech@gmail.com?subject=Or%C3%A7amento%3A%20Loja%20com%20cat%C3%A1logo"
+              href="#contato" data-service="Loja com catálogo"
               aria-label="Pedir orçamento: Loja com catálogo"
               >Pedir orçamento</a
             >
@@ -297,7 +289,7 @@
             <p>Sua loja sempre atualizada.</p>
             <small><b>Ideal para</b> quem já tem loja e não consegue mantê-la em dia.</small
             ><a
-              href="mailto:pamellarbbarbosa.tech@gmail.com?subject=Or%C3%A7amento%3A%20Manuten%C3%A7%C3%A3o"
+              href="#contato" data-service="Manutenção"
               aria-label="Pedir orçamento: Manutenção"
               >Pedir orçamento</a
             >
@@ -315,7 +307,7 @@
             <p>Um perfil que explica o que você vende.</p>
             <small><b>Ideal para</b> perfis que não deixam claro o que vendem.</small
             ><a
-              href="mailto:pamellarbbarbosa.tech@gmail.com?subject=Or%C3%A7amento%3A%20Arruma%C3%A7%C3%A3o%20do%20perfil"
+              href="#contato" data-service="Arrumação do perfil"
               aria-label="Pedir orçamento: Arrumação do perfil"
               >Pedir orçamento</a
             >
@@ -325,7 +317,7 @@
             <p>Artes com a cara da sua marca.</p>
             <small><b>Ideal para</b> quem publica por conta própria e quer um visual melhor.</small
             ><a
-              href="mailto:pamellarbbarbosa.tech@gmail.com?subject=Or%C3%A7amento%3A%20Pacote%20de%20artes"
+              href="#contato" data-service="Pacote de artes"
               aria-label="Pedir orçamento: Pacote de artes"
               >Pedir orçamento</a
             >
@@ -335,7 +327,7 @@
             <p>Constância sem você precisar parar o negócio.</p>
             <small><b>Ideal para</b> quem não tem tempo de cuidar das redes.</small
             ><a
-              href="mailto:pamellarbbarbosa.tech@gmail.com?subject=Or%C3%A7amento%3A%20Gest%C3%A3o%20mensal"
+              href="#contato" data-service="Gestão mensal"
               aria-label="Pedir orçamento: Gestão mensal"
               >Pedir orçamento</a
             >
