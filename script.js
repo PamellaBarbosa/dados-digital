@@ -31,15 +31,56 @@ route();
 
 /* Formulário de orçamento */
 const form = document.getElementById("f");
-document.querySelectorAll("[data-plan]").forEach((link) => {
-  link.onclick = () => {
-    const plan = link.dataset.plan;
-    form.s.value = plan === "Dados" ? "Dados (plano)" : plan;
-  };
+const statusText = document.getElementById("status");
+const submit = form.querySelector("button");
+let autoText = "";
+
+function defaultText(service) {
+  const interest = service === "Quero conversar" ? "em conversar sobre um projeto" : `em: ${service}`;
+  return `Olá, Pâmella! Tenho interesse ${interest}. Gostaria de receber um orçamento.`;
+}
+
+// Preenche a mensagem sem apagar o que o visitante já escreveu
+function fillMessage() {
+  if (form.m.value && form.m.value !== autoText) return;
+  autoText = defaultText(form.s.value);
+  form.m.value = autoText;
+}
+
+document.querySelectorAll("[data-service]").forEach((link) => {
+  link.addEventListener("click", () => {
+    form.s.value = link.dataset.service || "Quero conversar";
+    statusText.textContent = "";
+    fillMessage();
+  });
 });
-form.onsubmit = (e) => {
+form.s.onchange = fillMessage;
+fillMessage();
+
+form.onsubmit = async (e) => {
   e.preventDefault();
-  const subject = encodeURIComponent("Orçamento: " + form.s.value);
-  const body = encodeURIComponent(`Nome: ${form.n.value}\nE-mail: ${form.e.value}\n\n${form.m.value}`);
-  location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
+  submit.disabled = true;
+  statusText.textContent = "Enviando...";
+  try {
+    const response = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify({
+        _subject: `Orçamento: ${form.s.value}`,
+        name: form.n.value,
+        email: form.e.value,
+        servico: form.s.value,
+        message: form.m.value,
+      }),
+    });
+    const result = await response.json();
+    if (!response.ok || String(result.success) !== "true") throw new Error(result.message);
+    form.reset();
+    autoText = "";
+    fillMessage();
+    statusText.textContent = "Pedido enviado! Em breve entro em contato.";
+  } catch {
+    statusText.textContent = `Não foi possível enviar. Escreva para ${EMAIL}.`;
+  }
+  submit.disabled = false;
 };
