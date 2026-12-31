@@ -79,8 +79,9 @@ form.onsubmit = async (e) => {
     autoText = "";
     fillMessage();
     statusText.textContent = "Pedido enviado! Em breve entro em contato.";
-  } catch {
-    statusText.textContent = `Não foi possível enviar. Escreva para ${EMAIL}.`;
+  } catch (error) {
+    console.error(error);
+    statusText.textContent = `Não foi possível enviar. Escreva para ${EMAIL}. (Motivo: ${error.message})`;
   }
   submit.disabled = false;
 };
